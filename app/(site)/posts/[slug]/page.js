@@ -133,15 +133,15 @@ export default function SinglePostPage() {
   const embedUrl = getEmbedUrl(post.youtubeLink);
   const galleryImages = Array.isArray(post.gallery)
     ? post.gallery
-        .map((g) => (typeof g === "string" ? g.trim() : ""))
-        .filter(Boolean)
+      .map((g) => (typeof g === "string" ? g.trim() : ""))
+      .filter(Boolean)
     : [];
 
   let paragraphs = post.content
     ? post.content
-        .split(/\n+/)
-        .map((p) => p.trim())
-        .filter((p) => p.length > 0)
+      .split(/\n+/)
+      .map((p) => p.trim())
+      .filter((p) => p.length > 0)
     : [];
 
   // If the post was entered as a single block of text and has gallery images,
@@ -365,8 +365,8 @@ export default function SinglePostPage() {
           </div>
         )}
 
-        {/* Article Tags */}
-        {validTags.length > 0 && (
+        {/* Article Tags (Hidden from UI) */}
+        {false && validTags.length > 0 && (
           <div className="mt-10 pt-6 border-t border-gray-200 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 text-xs font-bold tracking-wider text-gray-500 mr-1">
               <Tag className="w-3.5 h-3.5 text-[#E50000]" />
