@@ -8,14 +8,18 @@ import {
   ArrowLeft,
   ArrowRight,
   Calendar,
-  Check,
   Newspaper,
   PlayCircle,
-  Share2,
   Tag,
   X,
 } from "lucide-react";
 import Loader from "../../../components/shared/Loader";
+import {
+  PostShareBar,
+  PostShareButton,
+  ShareModal,
+  usePostShare,
+} from "../../../components/shared/PostShare";
 
 const getEmbedUrl = (url) => {
   if (!url) return null;
@@ -49,8 +53,12 @@ export default function SinglePostPage() {
   const [post, setPost] = useState(null);
   const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [copied, setCopied] = useState(false);
   const [lightboxImg, setLightboxImg] = useState(null);
+
+  const share = usePostShare({
+    title: post?.title,
+    subtitle: post?.subtitle,
+  });
 
   useEffect(() => {
     if (!slug || slug === "undefined" || slug === "null") return;
@@ -92,14 +100,6 @@ export default function SinglePostPage() {
 
     fetchPost();
   }, [slug, backendUrl]);
-
-  const handleCopyLink = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
 
   if (loading) {
     return (
@@ -240,23 +240,7 @@ export default function SinglePostPage() {
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={handleCopyLink}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 hover:border-[#E50000] rounded-lg text-xs font-bold text-gray-700 hover:text-[#E50000] transition-colors cursor-pointer"
-          >
-            {copied ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-green-600" />
-                <span className="text-green-700">లింక్ కాపీ అయింది</span>
-              </>
-            ) : (
-              <>
-                <Share2 className="w-3.5 h-3.5" />
-                <span>షేర్ చేయండి</span>
-              </>
-            )}
-          </button>
+          <PostShareButton onClick={share.handleShareClick} />
         </div>
 
         {/* Title */}
@@ -364,6 +348,13 @@ export default function SinglePostPage() {
             </div>
           </div>
         )}
+
+        {/* Inline Share Bar */}
+        <PostShareBar
+          title={post.title}
+          url={share.shareUrl}
+          onOpenMore={share.handleShareClick}
+        />
 
         {/* Article Tags (Hidden from UI) */}
         {false && validTags.length > 0 && (
@@ -486,6 +477,16 @@ export default function SinglePostPage() {
           </div>
         </div>
       )}
+      {/* Share Modal */}
+      <ShareModal
+        open={share.shareOpen}
+        onClose={() => share.setShareOpen(false)}
+        title={post.title}
+        subtitle={post.subtitle}
+        url={share.shareUrl}
+        canNativeShare={share.canNativeShare}
+        onNativeShare={share.triggerNativeShare}
+      />
     </div>
   );
 }
