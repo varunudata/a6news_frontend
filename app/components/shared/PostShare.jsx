@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -38,7 +39,7 @@ function getShareUrls({ title, url }) {
   const safeUrl = url || "";
   const encodedUrl = encodeURIComponent(safeUrl);
   const encodedTitle = encodeURIComponent(shareTitle);
-  const encodedCombo = encodeURIComponent(`${shareTitle}\n${safeUrl}`);
+  const encodedCombo = encodeURIComponent(`${shareTitle}\n\n${safeUrl}`);
 
   return {
     whatsapp: `https://api.whatsapp.com/send?text=${encodedCombo}`,
@@ -309,6 +310,7 @@ export function ShareModal({
   open,
   onClose,
   title,
+  thumbnail,
   url,
   canNativeShare,
   onNativeShare,
@@ -409,12 +411,21 @@ export function ShareModal({
 
         {/* Body */}
         <div className="p-5 space-y-5">
-          {/* Article title preview */}
-          {title && (
-            <div className="bg-gray-50 border border-gray-200 rounded-lg px-3.5 py-2.5">
-              <p className="text-xs font-bold text-gray-800 line-clamp-2 leading-relaxed">
-                {title}
-              </p>
+          {/* Article title & thumbnail preview */}
+          {(title || thumbnail) && (
+            <div className="bg-gray-50 border border-gray-200 rounded-lg px-3.5 py-2.5 flex items-center gap-3">
+              {thumbnail && (
+                <img
+                  src={thumbnail}
+                  alt={title || "Post thumbnail"}
+                  className="w-16 h-12 rounded-md object-cover shrink-0 border border-gray-200 bg-neutral-100"
+                />
+              )}
+              {title && (
+                <p className="text-xs font-bold text-gray-800 line-clamp-2 leading-relaxed">
+                  {title}
+                </p>
+              )}
             </div>
           )}
 
