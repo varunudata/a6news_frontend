@@ -14,8 +14,7 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  const logo =
-    "https://res.cloudinary.com/dkdidynja/image/upload/v1784568115/a6newsinfra_irdltr.png";
+  const logo = "/logo.png";
   const backend_url = process.env.NEXT_PUBLIC_BACKEND_URL;
 
   const handleSubmit = async (e) => {
@@ -75,7 +74,7 @@ export default function Login() {
             <img
               src={logo}
               alt="A6News Logo"
-              className="h-11 w-auto object-contain mb-3"
+              className="h-16 sm:h-20 w-auto object-contain mb-3"
             />
             <span className="inline-block bg-red-50 text-[#E50000] border border-red-200 text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded mb-2">
               Editorial Portal
